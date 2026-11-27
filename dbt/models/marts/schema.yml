@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: fct_awards
+    description: Adjudicaciones con proveedor, entidad, método de contratación y contrato asociado.
+    columns:
+      - name: award_key
+        tests: [not_null]
+      - name: award_amount
+        description: Monto adjudicado en la moneda indicada en `currency`.
+      - name: has_contract
+        tests: [not_null]
+
+  - name: dim_suppliers
+    description: Perfil histórico de proveedores del Estado (montos en PEN).
+    columns:
+      - name: supplier_id
+        tests: [not_null, unique]
+
+  - name: mart_supplier_financing_pipeline
+    description: >
+      Proveedores con buena pro en los últimos 90 días, con el monto adjudicado aún sin contrato.
+      Sirve para priorizar prospección de financiamiento (factoring / capital de trabajo).
+    columns:
+      - name: supplier_id
+        tests: [not_null, unique]
+      - name: recent_awarded_pen
+        tests: [not_null]
