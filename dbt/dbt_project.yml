@@ -1,0 +1,16 @@
+name: peru_procurement
+version: "0.1.0"
+config-version: 2
+profile: peru_procurement
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  peru_procurement:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+      +table_type: iceberg
+      +format: parquet

@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: silver
+    description: Tablas Parquet de la capa silver, catalogadas por el Glue Crawler.
+    schema: peru_procurement_silver
+    tables:
+      - name: tenders
+        description: Un registro por proceso de contratación (convocatoria).
+        columns:
+          - name: ocid
+            tests: [not_null, unique]
+      - name: awards
+        description: Adjudicaciones (buena pro) de cada proceso.
+      - name: award_suppliers
+        description: Proveedores adjudicados por cada award.
+      - name: contracts
+        description: Contratos firmados, vinculados a su award.
+      - name: parties
+        description: Entidades y proveedores que participan en cada proceso.

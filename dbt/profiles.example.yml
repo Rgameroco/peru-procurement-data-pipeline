@@ -1,0 +1,13 @@
+# Copiar a ~/.dbt/profiles.yml y completar con los valores que imprime `cdk deploy`.
+peru_procurement:
+  target: dev
+  outputs:
+    dev:
+      type: athena
+      region_name: us-east-1
+      s3_staging_dir: s3://<LakeBucketName>/athena-results/
+      s3_data_dir: s3://<LakeBucketName>/gold/
+      database: awsdatacatalog
+      schema: peru_procurement_gold
+      work_group: peru-procurement
+      threads: 4
