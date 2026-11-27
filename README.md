@@ -132,7 +132,7 @@ pytest -q
   de uso con **dobles en memoria** (sin red, sin disco, sin AWS).
 - **Integración** (`tests/integration/`): lectura de JSONL.gz, escritura Parquet particionada y
   escritura atómica en disco, usando carpetas temporales.
-- **CI** (GitHub Actions): pytest en Python 3.9 y 3.12, y `dbt parse` para validar los modelos.
+- **CI** (GitHub Actions): pytest en Python 3.10 y 3.12, y `dbt parse` para validar los modelos.
 
 ## 6. Cómo ejecutarlo
 
